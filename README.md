@@ -4,6 +4,10 @@ Ferramenta local para importar códigos de rastreio, gerar um QR Code por códig
 
 Os dados ficam no navegador (IndexedDB e localStorage). O QR contém somente o texto original do código.
 
+No Windows, dê dois cliques em `Abrir o app.cmd`: ele liga o servidor e abre o app no navegador. Deixe a janela que abre junto aberta enquanto usa; fechar essa janela desliga o app. O `index.html` sozinho não abre o app.
+
+Pelo terminal:
+
 ```bash
 npm install
 npm run dev

@@ -20,10 +20,19 @@
       function showBootError() {
         var el = document.getElementById('boot')
         if (!el) return
-        el.textContent =
-          location.protocol === 'file:'
-            ? 'Este arquivo não abre direto. Com o servidor ligado, use http://localhost:5173/.'
-            : 'Não foi possível carregar a aplicação. Recarregue a página. Se continuar vazia, abra http://localhost:5173/.'
+        if (location.protocol === 'file:') openFromFile(el)
+        else el.textContent = 'Não foi possível carregar a aplicação. Recarregue a página. Se continuar vazia, abra http://localhost:5173/.'
+      }
+      // Arquivo aberto com dois cliques: vai para o app se ele estiver ligado; senão, diz como ligar.
+      function openFromFile(el) {
+        fetch('http://localhost:5173/', { mode: 'no-cors' }).then(
+          function () {
+            location.replace('http://localhost:5173/')
+          },
+          function () {
+            el.textContent = 'O app está desligado. Para abrir, dê dois cliques no arquivo "Abrir o app.cmd", que fica nesta mesma pasta.'
+          },
+        )
       }
       window.addEventListener(
         'error',
